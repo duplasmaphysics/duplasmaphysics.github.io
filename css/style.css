@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fc;
+    color: #182238;
+    line-height: 1.6;
+}
+
+header {
+    background: #08152e;
+    color: white;
+    text-align: center;
+}
+
+.branding {
+    padding: 30px 20px;
+}
+
+.branding h1,
+.branding p {
+    margin: 5px 0;
+}
+
+nav {
+    background: #112747;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px 18px;
+}
+
+nav a:hover {
+    background: #24588f;
+}
+
+.hero {
+    min-height: 450px;
+    padding: 100px 20px;
+    text-align: center;
+    color: white;
+    background: radial-gradient(
+        ellipse at right,
+        #533d9c,
+        #183d74,
+        #08152e
+    );
+}
+
+.hero h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(35px, 6vw, 65px);
+    margin: 0 0 20px;
+}
+
+.hero p {
+    font-size: 20px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #e4bb70;
+    color: #08152e;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 25px;
+    border-bottom: 1px solid #dce3ed;
+}
+
+.section h2 {
+    font-size: 32px;
+    color: #112747;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    border-top: 4px solid #24588f;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.07);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    transition: transform 0.2s;
+}
+
+footer {
+    background: #08152e;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+}
+
+/* Faculty profile design */
+
+.faculty-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.faculty-card .button {
+    margin-top: auto;
+}
+
+.profile-photo,
+.profile-avatar {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 10px auto 20px;
+    object-fit: cover;
+    border: 4px solid #e4bb70;
+}
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+    background: #112747;
+    color: white;
+    font-size: 42px;
+    font-family: Georgia, serif;
+}
+
+.profile-detail {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.profile-detail .profile-photo,
+.profile-detail .profile-avatar {
+    width: 200px;
+    height: 200px;
+}
+
+
+/* PLASMA_IMAGES_START */
+
+.hero {
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(4, 12, 28, 0.94),
+            rgba(4, 12, 28, 0.52)
+        ),
+        url('../images/plasma/hero.jpg');
+
+    background-size: cover;
+    background-position: center;
+}
+
+#research .grid {
+    grid-template-columns:
+        repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.research-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+#image-credits {
+    font-size: 14px;
+}
+
+#image-credits a {
+    color: #24588f;
+}
+
+/* PLASMA_IMAGES_END */
+
+/* Animated plasma homepage */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.plasma-animation {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.65;
+    z-index: 0;
+}
+
+.hero > :not(.plasma-animation) {
+    position: relative;
+    z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .plasma-animation {
+        display: none;
+    }
+}
+
