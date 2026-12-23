@@ -417,3 +417,69 @@ footer {
     margin-top: auto;
     text-align: center;
 }
+/* MOBILE RESPONSIVE DESIGN */
+
+.mobile-menu-toggle {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+
+    .mobile-menu-toggle {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        font-size: 17px;
+        font-weight: bold;
+        background: #132b47;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    #main-navigation {
+        display: none;
+    }
+
+    #main-navigation.menu-open {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #main-navigation a {
+        display: block;
+        padding: 12px 20px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .branding h1 {
+        font-size: 24px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero {
+        padding: 65px 20px;
+    }
+
+    .section {
+        padding: 30px 16px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+}
