@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Plasma Physics Calculator | University of Delhi</title>
+
+    <meta name="description" content="Calculate fundamental plasma parameters including electron Debye length, plasma frequency, thermal velocity and skin depth.">
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <style>
+        .calculator {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+
+        .calculator input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 20px;
+            border: 1px solid #aab8c8;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .calculator label {
+            font-weight: bold;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 25px;
+        }
+
+        .result-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #245b91;
+            overflow-wrap: anywhere;
+        }
+
+        #error {
+            color: #b91c1c;
+        }
+
+        .calculator button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="branding">
+        <h1>Plasma Physics Calculator</h1>
+        <p>Plasma Physics Research Group</p>
+        <p>University of Delhi</p>
+    </div>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="../index.html#simulations">Simulation Group</a>
+    </nav>
+</header>
+
+<main class="calculator">
+
+    <h2>Fundamental Plasma Parameters</h2>
+
+    <form id="plasma-form">
+
+        <label for="temperature">
+            Electron Temperature (eV)
+        </label>
+
+        <input id="temperature" type="number"
+               value="10" step="any" required>
+
+        <label for="density">
+            Electron Number Density (m⁻³)
+        </label>
+
+        <input id="density" type="number"
+               value="1e16" step="any" required>
+
+        <button type="submit" class="button">
+            Calculate
+        </button>
+
+        <button type="reset" class="button">
+            Reset
+        </button>
+
+    </form>
+
+    <p id="error" role="alert"></p>
+
+    <div class="result-grid" aria-live="polite">
+
+        <article class="card">
+            <h3>Electron Debye Length</h3>
+            <p class="result-value" id="debye">—</p>
+            <p>m</p>
+        </article>
+
+        <article class="card">
+            <h3>Electron Plasma Frequency</h3>
+            <p class="result-value" id="frequency">—</p>
+            <p>Hz</p>
+        </article>
+
+        <article class="card">
+            <h3>Angular Plasma Frequency</h3>
+            <p class="result-value" id="omega">—</p>
+            <p>rad/s</p>
+        </article>
+
+        <article class="card">
+            <h3>Electron Thermal Velocity</h3>
+            <p class="result-value" id="thermal">—</p>
+            <p>m/s</p>
+        </article>
+
+        <article class="card">
+            <h3>Electron Skin Depth</h3>
+            <p class="result-value" id="skin">—</p>
+            <p>m</p>
+        </article>
+
+    </div>
+
+    <h2>Model Assumptions</h2>
+
+    <p>
+        Classical, non-relativistic electron plasma model.
+        All results are expressed in SI units.
+        Electron thermal speed is defined as
+        sqrt(2 k_B T_e / m_e).
+        The Debye length includes the electron contribution only.
+    </p>
+
+</main>
+
+<footer>
+    <p>Plasma Physics Research Group | University of Delhi</p>
+</footer>
+
+<script>
+
+const e = 1.602176634e-19;
+const me = 9.1093837e-31;
+const eps0 = 8.8541878128e-12;
+const c = 299792458;
+
+function calculate() {
+
+    const T = Number(
+        document.getElementById("temperature").value
+    );
+
+    const n = Number(
+        document.getElementById("density").value
+    );
+
+    const error = document.getElementById("error");
+
+    if (!Number.isFinite(T) ||
+        !Number.isFinite(n) ||
+        T <= 0 || n <= 0) {
+
+        error.textContent =
+            "Enter positive and finite numerical values.";
+
+        document.querySelectorAll(".result-value")
+            .forEach(el => el.textContent = "—");
+
+        return;
+    }
+
+    error.textContent = "";
+
+    const wp = Math.sqrt(n * e * e / (me * eps0));
+
+    const values = {
+        debye: Math.sqrt(eps0 * T / (n * e)),
+        frequency: wp / (2 * Math.PI),
+        omega: wp,
+        thermal: Math.sqrt(2 * T * e / me),
+        skin: c / wp
+    };
+
+    for (const [id, value] of Object.entries(values)) {
+
+        document.getElementById(id).textContent =
+            Number.isFinite(value)
+                ? value.toExponential(5)
+                : "Out of range";
+    }
+}
+
+const form = document.getElementById("plasma-form");
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+    calculate();
+});
+
+form.addEventListener("reset", function() {
+    setTimeout(calculate, 0);
+});
+
+calculate();
+
+</script>
+
+</body>
+</html>
